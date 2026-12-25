@@ -24,7 +24,7 @@ function notify(t){const el=document.createElement('div');el.className='toast';e
 let seq=140501;
 try{const saved=JSON.parse(localStorage.getItem('refahino-demo-v2')||'null');if(saved){balance=saved.balance;orders=saved.orders;messages=saved.messages;seq=saved.seq}}catch(e){}
 function save(){try{localStorage.setItem('refahino-demo-v2',JSON.stringify({balance,orders,messages,seq}))}catch(e){}}
-
+//پریویو سایت
 app.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.page){page=b.dataset.page;render()}else if(b.dataset.service!==undefined)say('خدمات '+services[+b.dataset.service][1]+' می‌خوام');else if(b.dataset.msg)say(b.dataset.msg);else if(b.dataset.buy!==undefined){modal=+b.dataset.buy;render()}else if(b.id==='close'){modal=null;render()}else if(b.id==='confirm'){let p=products[modal];if(balance<p.price){modal=null;render();notify('اعتبار کافی نیست');return}balance-=p.price;orders.push({...p,id:seq++});modal=null;if(page==='chat')messages.push({r:'bot',t:'سفارش آزمایشی ثبت شد. مانده اعتبار: '+fmt(balance)+' تومان.'});render();notify('✓ سفارش آزمایشی ثبت شد')}else if(b.dataset.cancel!==undefined){balance+=orders.splice(+b.dataset.cancel,1)[0].price;render();notify('سفارش لغو شد و اعتبار بازگشت')}else if(b.id==='notify')notify('اعتبار رفاهی شما فعال است.')});
 app.addEventListener('click',e=>{if(e.target.closest('#reset')){if(confirm('همه اطلاعات آزمایشی بازنشانی شود؟')){balance=12500000;orders=[];messages=[{r:'bot',t:'سلام آرمان! ✨ امروز چه کاری برات انجام بدم؟'}];seq=140501;modal=null;page='home';render();notify('دمو بازنشانی شد')}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal!==null){modal=null;render()}});
